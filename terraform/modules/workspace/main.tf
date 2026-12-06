@@ -54,7 +54,7 @@ resource "azurerm_container_registry" "ml" {
 }
 
 resource "azurerm_machine_learning_workspace" "nakoba" {
-  name                          = "mlw-nakoba-${var.environment}"
+  name                          = "mlw-nakoba-${var.environment}-tabi"
   resource_group_name           = var.resource_group_name
   location                      = var.location
   application_insights_id       = azurerm_application_insights.ml.id

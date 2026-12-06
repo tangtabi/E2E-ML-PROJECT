@@ -1,6 +1,8 @@
 # Fill in with your own remote state storage account before running
 # `terraform init -backend-config=envs/dev-backend.tfbackend`.
 resource_group_name  = "rg-tfstate"
-storage_account_name = "sttfstatenakoba"
+storage_account_name = "sttfstatetabi"
 container_name       = "tfstate"
 key                  = "nakoba-dev.tfstate"
+
+use_azuread_auth = true
