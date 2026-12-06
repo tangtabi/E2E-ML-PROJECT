@@ -121,12 +121,22 @@ jobs:
         run: |
           az extension add --name ml --yes
 
-      - name: Register training environment
+      - name: Register training environment if missing
+        shell: bash
         run: |
-          az ml environment create \
-            --file environments/train-env.yml \
+          if az ml environment show \
+            --name nakoba-train-env \
+            --version 3 \
             --resource-group "$RESOURCE_GROUP" \
-            --workspace-name "$WORKSPACE"
+            --workspace-name "$WORKSPACE" >/dev/null 2>&1; then
+            echo "Environment nakoba-train-env:3 already exists. Reusing it."
+          else
+            echo "Environment nakoba-train-env:3 not found. Registering it."
+            az ml environment create \
+              --file environments/train-env.yml \
+              --resource-group "$RESOURCE_GROUP" \
+              --workspace-name "$WORKSPACE"
+          fi
 
       - name: Generate synthetic training data
         run: |
