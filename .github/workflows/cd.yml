@@ -27,7 +27,7 @@ permissions:
 
 env:
   RESOURCE_GROUP: rg-nakoba-dev
-  WORKSPACE: mlw-nakoba-dev
+  WORKSPACE: mlw-nakoba-dev-tabi
   CHAMPION_MODEL_NAME: nakoba-escalation-risk
   CHAMPION_MODEL_VERSION: "1"
   CHALLENGER_MODEL_NAME: nakoba-escalation-risk-challenger

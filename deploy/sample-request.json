@@ -6,12 +6,14 @@
       "component": "engine",
       "vehicle_age_months": 24,
       "mileage_at_claim": 15000,
-      "telemetry_fault_codes_30d": 2,
+      "telemetry_fault_codes_30d": 0,
       "telemetry_avg_engine_temp_delta": 3.1,
       "component_historical_failure_severity": 0.4,
-      "prior_claims_same_vin": 1,
+      "prior_claims_same_vin": 0,
       "dealer_avg_repair_days": 5.2
     }
   ],
-  "claim_ids": ["CLM-TEST-001"]
+  "claim_ids": [
+    "CLM-TEST-001"
+  ]
 }
