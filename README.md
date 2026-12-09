@@ -1,8 +1,8 @@
-# Nakoba
+# TABISCO
 
 **A full-lifecycle MLOps platform on Azure ML, built around a connected-vehicle warranty/service-escalation risk model.**
 
-Nakoba is a personal project, built on my own initiative — not an employer deliverable. I built it to demonstrate, end to end, the same platform-ownership patterns I apply professionally: infrastructure as code, CI/CD-gated model promotion, managed endpoint deployment, drift/monitoring, and rollback — without the scope boundaries of any single employer's backlog. It's built on Azure ML and Azure AI Foundry-adjacent patterns specifically, not ported from another cloud.
+TABISCO is a personal project, built on my own initiative — not an employer deliverable. I built it to demonstrate, end to end, the same platform-ownership patterns I apply professionally: infrastructure as code, CI/CD-gated model promotion, managed endpoint deployment, drift/monitoring, and rollback — without the scope boundaries of any single employer's backlog. It's built on Azure ML and Azure AI Foundry-adjacent patterns specifically, not ported from another cloud.
 
 ## The problem it solves
 
@@ -74,11 +74,11 @@ source scripts/lab_env.sh            # exports RG, WS, ENDPOINT_NAME, endpoints.
 # 2. Environment, data, training job
 az ml environment create -f environments/train-env.yml -g "$RG" -w "$WS"
 python src/generate_synthetic_data.py --rows 20000 --out data/synthetic_claims.csv
-az ml data create --name nakoba-synthetic-claims --version 1 --path data/synthetic_claims.csv --type uri_file -g "$RG" -w "$WS"
+az ml data create --name TABISCO-synthetic-claims --version 1 --path data/synthetic_claims.csv --type uri_file -g "$RG" -w "$WS"
 JOB_NAME=$(az ml job create -f jobs/train-job.yml -g "$RG" -w "$WS" --query name -o tsv)
 
 # 3. Register the champion from the exact job artifact (after the job completes)
-az ml model create --name nakoba-escalation-risk --version 1 --type mlflow_model \
+az ml model create --name TABISCO-escalation-risk --version 1 --type mlflow_model \
   --path "azureml://jobs/${JOB_NAME}/outputs/artifacts/paths/model/" -g "$RG" -w "$WS"
 
 # 4. Entra-protected managed endpoint
